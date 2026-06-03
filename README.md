@@ -1,50 +1,112 @@
-# Welcome to your Expo app 👋
+# VisUE
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+VisUE is a mobile application designed to support visual assistance by allowing users to select or capture an image, send it to a remote API, and receive both a text description and an audio file.
 
-## Get started
+## Overview
 
-1. Install dependencies
+The application helps users understand image content through automatically generated captions and audio playback. The main goal is to provide a lightweight, accessible, and easy-to-use mobile experience.
 
-   ```bash
-   npm install
-   ```
+## Features
 
-2. Start the app
+- Select an image from the device library.
+- Capture an image using the camera.
+- Send the image to the `image2speech` API.
+- Receive a text caption describing the image.
+- Receive an audio file generated from the caption.
+- Display the selected image together with its description.
+- Save the audio file locally for playback when needed.
 
-   ```bash
-   npx expo start
-   ```
+## Tech Stack
 
-In the output, you'll find options to open the app in a
+- Expo
+- React Native
+- Expo Router
+- expo-image-picker
+- expo-av
+- expo-file-system
+- twrnc
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Project Structure
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+app/
+├── index.tsx           # Landing page
+├── (tabs)/
+│   └── home.tsx        # Main image-to-speech workflow
+assets/                 # Images, fonts, icons, and splash resources
+constant/
+└── Colors.ts           # Shared color definitions
+package.json            # Scripts and dependencies
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Getting Started
 
-## Learn more
+### 1. Install dependencies
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npm install
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 2. Start the development server
 
-## Join the community
+```bash
+npx expo start
+```
 
-Join our community of developers creating universal apps.
+### 3. Run on a platform
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+The project can be launched on:
+
+- Android
+- iOS
+- Web
+- Expo Go
+
+## Available Scripts
+
+```bash
+npm run start
+npm run android
+npm run ios
+npm run web
+npm run lint
+```
+
+## API
+
+The application currently uses the following remote endpoint:
+
+```text
+https://api.siu.edu.vn/retrieval_system_10/image2speech
+```
+
+## Notes
+
+- Images are converted before being sent to the remote service.
+- Audio files can be stored locally for playback.
+- The main processing flow depends on the availability of the remote API.
+
+## Expo Go Compatibility
+
+If an Expo SDK mismatch error appears, the installed Expo Go version does not match the SDK version used by the project.
+
+Example:
+
+- The installed Expo Go version supports SDK 54.
+- The project currently uses SDK 52.
+
+To resolve this issue, use one of the following options:
+
+1. Upgrade the project to a newer Expo SDK version.
+2. Install a compatible Expo Go version for the SDK currently used by the project.
+
+## Future Improvements
+
+- Add built-in text-to-speech support.
+- Improve loading and error handling.
+- Add settings and usage history.
+- Support more accessibility-focused interaction patterns.
+
+## Goal
+
+VisUE focuses on delivering a lightweight and accessible mobile experience for image description with audio feedback.
